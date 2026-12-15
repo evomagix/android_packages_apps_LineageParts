@@ -80,11 +80,10 @@ public class StatusBarSettings extends SettingsPreferenceFragment {
         mStatusBarBatteryShowPercent = findPreference(STATUS_BAR_SHOW_BATTERY_PERCENT);
         LineageSystemSettingListPreference statusBarBattery =
                 findPreference(STATUS_BAR_BATTERY_STYLE);
-        statusBarBattery.setOnPreferenceChangeListener((preference, newValue) -> {
-            enableStatusBarBatteryDependents(Integer.parseInt((String) newValue));
-            return true;
-        });
-        enableStatusBarBatteryDependents(statusBarBattery.getIntValue(2));
+        if (statusBarBattery != null) {
+            statusBarBattery.setVisible(false);
+        }
+        mStatusBarBatteryShowPercent.setEnabled(true);
 
         Intent intent = BatteryUtils.getBatteryIntent(getContext());
         if (intent != null) {

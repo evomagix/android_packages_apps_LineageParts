@@ -177,7 +177,6 @@
             android:label="@string/button_pref_title"
             android:targetActivity="PartsActivity">
             <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
                 <action android:name="org.lineageos.lineageparts.BUTTON_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -254,7 +253,6 @@
             android:label="@string/status_bar_title"
             android:targetActivity="PartsActivity">
             <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
                 <action android:name="org.lineageos.lineageparts.STATUS_BAR_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -286,7 +284,6 @@
             android:label="@string/touchscreen_gesture_settings_title"
             android:targetActivity="PartsActivity">
             <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
                 <action android:name="org.lineageos.lineageparts.TOUCHSCREEN_GESTURE_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
