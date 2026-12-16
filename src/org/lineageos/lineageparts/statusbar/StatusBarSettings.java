@@ -90,6 +90,7 @@ public class StatusBarSettings extends SettingsPreferenceFragment {
             mBatteryPresent = intent.getBooleanExtra(BatteryManager.EXTRA_PRESENT, true);
         }
         mStatusBarBatteryCategory = getPreferenceScreen().findPreference(CATEGORY_BATTERY);
+        if (mStatusBarBatteryCategory != null) { mStatusBarBatteryCategory.setVisible(false); }
 
         mQsShowAutoBrightness = findPreference(QS_SHOW_AUTO_BRIGHTNESS);
         mQsBrightnessSliderPosition = findPreference(QS_BRIGHTNESS_SLIDER_POSITION);
