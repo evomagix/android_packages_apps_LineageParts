@@ -748,4 +748,6 @@
     <string name="restart_apps_title">Restart apps</string>
     <string name="restart_apps_summary">Restart all apps to apply font change (only necessary for TTF/OTF import)</string>
     <string name="restart_apps_toast">Restarting apps</string>
+    <string name="three_finger_gesture_title">Three-finger screenshot</string>
+    <string name="three_finger_gesture_summary">Swipe down with three fingers to take a screenshot</string>
 </resources>

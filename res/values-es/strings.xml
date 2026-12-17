@@ -545,4 +545,6 @@
     <string name="sms_security_check_limit_summary">Las aplicaciones pueden enviar hasta %s SMS en 1 minuto antes de requerir confirmación</string>
     <string name="sms_security_check_limit_summary_none">Las aplicaciones no pueden enviar mensajes sin confirmación</string>
     <string name="sms_security_check_limit_always_confirm">Confirmar siempre</string>
+    <string name="three_finger_gesture_title">Captura de pantalla con tres dedos</string>
+    <string name="three_finger_gesture_summary">Desliza hacia abajo con tres dedos para hacer una captura de pantalla</string>
 </resources>
