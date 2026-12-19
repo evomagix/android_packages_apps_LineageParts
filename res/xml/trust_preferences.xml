@@ -26,6 +26,7 @@
 
         <lineageos.preference.LineageGlobalSettingListPreference
             android:key="trust_restrict_usb"
+            android:icon="@drawable/ic_lp_usb"
             android:title="@string/trust_restrict_usb_title"
             android:summary="@string/trust_restrict_usb_summary"
             android:entries="@array/trust_restrict_usb_entries"
@@ -33,10 +34,12 @@
             android:defaultValue="0" />
 
         <lineageos.preference.LineagePartsPreference
-            android:key="lineagestats" />
+            android:key="lineagestats"
+            android:icon="@drawable/ic_lp_analytics" />
 
         <ListPreference
             android:key="sms_security_check_limit"
+            android:icon="@drawable/ic_lp_sms"
             android:defaultValue="30"
             android:entries="@array/sms_security_check_limit_entries"
             android:entryValues="@array/sms_security_check_limit_values"
@@ -54,11 +57,13 @@
 
         <SwitchPreferenceCompat
             android:key="trust_warning_selinux"
+            android:icon="@drawable/ic_lp_shield"
             android:summary="@string/trust_warnings_selinux"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="trust_warning_keys"
+            android:icon="@drawable/ic_lp_shield"
             android:summary="@string/trust_warnings_keys"
             android:defaultValue="true" />
     </PreferenceCategory>

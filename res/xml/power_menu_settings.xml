@@ -14,32 +14,38 @@
 
         <CheckBoxPreference
             android:key="screenshot"
+            android:icon="@drawable/ic_lp_screenshot"
             android:title="@string/power_menu_screenshot_title"
             android:summary="@string/power_menu_screenshot_summary"
             android:defaultValue="false" />
 
         <CheckBoxPreference
             android:key="airplane"
+            android:icon="@drawable/ic_lp_airplane"
             android:title="@string/power_menu_airplane_title"
             android:defaultValue="false" />
 
         <CheckBoxPreference
             android:key="users"
+            android:icon="@drawable/ic_person"
             android:title="@string/power_menu_users_title"
             android:defaultValue="false" />
 
         <CheckBoxPreference
             android:key="bugreport"
+            android:icon="@drawable/ic_lp_bug"
             android:title="@string/power_menu_bug_report_title"
             android:defaultValue="false" />
 
         <CheckBoxPreference
             android:key="emergency"
+            android:icon="@drawable/ic_lp_emergency"
             android:title="@string/power_menu_emergency_title"
             android:defaultValue="false" />
 
         <CheckBoxPreference
             android:key="devicecontrols"
+            android:icon="@drawable/ic_lp_home_controls"
             android:title="@string/power_menu_devicecontrols_title"
             android:defaultValue="false"
             android:enabled="false" />
@@ -52,6 +58,7 @@
 
         <lineageos.preference.LineageSecureSettingSwitchPreference
             android:key="advanced_reboot"
+            android:icon="@drawable/ic_lp_reset"
             android:title="@string/power_menu_advanced_restart_title"
             android:summary="@string/power_menu_advanced_restart_summary"
             android:defaultValue="false" />

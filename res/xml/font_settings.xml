@@ -16,26 +16,31 @@
 
     <Preference
         android:key="font_prebuilt"
+        android:icon="@drawable/ic_lp_font"
         android:title="@string/font_prebuilt_title"
         android:summary="@string/font_prebuilt_default" />
 
     <Preference
         android:key="custom_font_picker"
+        android:icon="@drawable/ic_lp_upload"
         android:title="@string/custom_font_picker_title"
         android:summary="@string/custom_font_picker_summary" />
 
     <Preference
         android:key="custom_font_info"
+        android:icon="@drawable/ic_info"
         android:title="@string/custom_font_installed_title"
         android:selectable="false" />
 
     <Preference
         android:key="reset_custom_font"
+        android:icon="@drawable/ic_lp_reset"
         android:title="@string/reset_custom_font_title"
         android:summary="@string/reset_custom_font_summary" />
 
     <Preference
         android:key="restart_apps"
+        android:icon="@drawable/ic_lp_reset"
         android:title="@string/restart_apps_title"
         android:summary="@string/restart_apps_summary" />
 

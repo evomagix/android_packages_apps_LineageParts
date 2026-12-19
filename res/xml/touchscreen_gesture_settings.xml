@@ -11,12 +11,14 @@
 
     <lineageos.preference.LineageSystemSettingSwitchPreference
         android:key="touchscreen_gesture_haptic_feedback"
+        android:icon="@drawable/ic_lp_haptic"
         android:title="@string/touchscreen_gestures_haptic_feedback_title"
         android:summary="@string/touchscreen_gestures_haptic_feedback_summary"
         android:defaultValue="true" />
 
     <lineageos.preference.SystemSettingSwitchPreference
         android:key="three_finger_gesture"
+        android:icon="@drawable/ic_lp_screenshot"
         android:title="@string/three_finger_gesture_title"
         android:summary="@string/three_finger_gesture_summary"
         android:defaultValue="false" />
