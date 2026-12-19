@@ -547,4 +547,50 @@
     <string name="sms_security_check_limit_always_confirm">Confirmar siempre</string>
     <string name="three_finger_gesture_title">Captura de pantalla con tres dedos</string>
     <string name="three_finger_gesture_summary">Desliza hacia abajo con tres dedos para hacer una captura de pantalla</string>
+
+    <!-- Accessories -->
+    <string name="accessories_title">Accesorios</string>
+    <string name="accessories_tile_keyboard">Teclado</string>
+    <string name="accessories_tile_stylus">Lápiz óptico</string>
+    <string name="accessories_accessory_type_title">Tipo</string>
+    <string name="accessories_accessory_type_keyboard">Teclado</string>
+    <string name="accessories_accessory_type_active_pen">Lápiz activo</string>
+    <string name="accessories_accessory_type_unknown">Desconocido</string>
+    <string name="accessories_accessory_status_disconnected">Desconectado</string>
+    <string name="accessories_accessory_status_unknown">Desconocido</string>
+    <string name="accessories_accessory_firmware_version_title">Versión de firmware</string>
+    <string name="accessories_accessory_battery_info_title">Información de batería</string>
+    <string name="accessories_battery_status_discharging">Descargando</string>
+    <string name="accessories_battery_status_not_charging">No se está cargando</string>
+    <string name="accessories_battery_status_unknown">Desconocido</string>
+    <string name="accessories_accessory_data_link_info_id_bluetooth_le">Dirección Bluetooth del accesorio: %1$s</string>
+    <string name="accessories_accessory_data_link_info_id_usb">ID USB del accesorio: %1$s</string>
+    <string name="accessories_accessory_set_enabled_error">No se pudo cambiar el estado del accesorio</string>
+    <string name="accessories_bluetooth_off_title">Bluetooth desactivado</string>
+    <string name="accessories_bluetooth_off_message">No se realizó ninguna acción. %s no se conectará hasta que actives el Bluetooth.</string>
+    <string name="accessories_bluetooth_required_title">Se requiere Bluetooth</string>
+    <string name="accessories_bluetooth_required_message">%s se conecta por Bluetooth. Activa el Bluetooth para usarlo.</string>
+
+    <!-- Custom fonts -->
+    <string name="font_settings_title">Fuente</string>
+    <string name="font_prebuilt_title">Fuentes preinstaladas</string>
+    <string name="font_prebuilt_default">Predeterminada</string>
+    <string name="font_prebuilt_applied">Fuente aplicada</string>
+    <string name="custom_font_installed_title">Fuente personalizada</string>
+    <string name="custom_font_installed_summary">Instalada actualmente: %1$s</string>
+    <string name="custom_font_picker_title">Importar fuente personalizada</string>
+    <string name="custom_font_picker_summary">Elige un archivo TTF u OTF para usarlo en todo el sistema</string>
+    <string name="custom_font_installed_success">Fuente instalada correctamente. Reinicia las apps para aplicarla.</string>
+    <string name="custom_font_install_failed">No se pudo instalar la fuente</string>
+    <string name="reset_custom_font_title">Restablecer fuente personalizada</string>
+    <string name="reset_custom_font_summary">Eliminar la fuente personalizada y volver a la predeterminada</string>
+    <string name="custom_font_reset_success">Fuente personalizada restablecida. Reinicia las apps para aplicarla.</string>
+    <string name="restart_apps_title">Reiniciar aplicaciones</string>
+    <string name="restart_apps_summary">Reiniciar todas las apps para aplicar el cambio de fuente (solo necesario al importar TTF/OTF)</string>
+    <string name="restart_apps_toast">Reiniciando aplicaciones</string>
+
+    <!-- Misc -->
+    <string name="hardware_keys_action_partial_screenshot">Captura de pantalla parcial</string>
+    <string name="live_display_color_profile_preview">Vista previa de color</string>
+    <string name="profile_lockmode_disable_warning">Desactivar la pantalla de bloqueo permitirá que cualquier persona con acceso a este dispositivo lo desbloquee y vea tus datos sin introducir un PIN, patrón ni contraseña.</string>
 </resources>
