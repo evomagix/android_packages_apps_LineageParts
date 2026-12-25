@@ -2,51 +2,62 @@
 <!--
      SPDX-FileCopyrightText: 2014-2015 The CyanogenMod Project
      SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-FileCopyrightText: 2026 CustomOS
      SPDX-License-Identifier: Apache-2.0
 -->
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="power_menu_preview"
+        android:layout="@layout/power_menu_preview"
+        android:selectable="false" />
+
     <PreferenceCategory
             android:key="power_menu_items"
             android:title="@string/power_menu_items_title">
 
-        <CheckBoxPreference
+        <SwitchPreferenceCompat
             android:key="screenshot"
             android:icon="@drawable/ic_lp_screenshot"
             android:title="@string/power_menu_screenshot_title"
             android:summary="@string/power_menu_screenshot_summary"
             android:defaultValue="false" />
 
-        <CheckBoxPreference
+        <SwitchPreferenceCompat
             android:key="airplane"
             android:icon="@drawable/ic_lp_airplane"
             android:title="@string/power_menu_airplane_title"
+            android:summary="@string/power_menu_airplane_summary"
             android:defaultValue="false" />
 
-        <CheckBoxPreference
+        <SwitchPreferenceCompat
             android:key="users"
             android:icon="@drawable/ic_person"
             android:title="@string/power_menu_users_title"
+            android:summary="@string/power_menu_users_summary"
             android:defaultValue="false" />
 
-        <CheckBoxPreference
+        <SwitchPreferenceCompat
             android:key="bugreport"
             android:icon="@drawable/ic_lp_bug"
             android:title="@string/power_menu_bug_report_title"
+            android:summary="@string/power_menu_bug_report_summary"
             android:defaultValue="false" />
 
-        <CheckBoxPreference
+        <SwitchPreferenceCompat
             android:key="emergency"
             android:icon="@drawable/ic_lp_emergency"
             android:title="@string/power_menu_emergency_title"
+            android:summary="@string/power_menu_emergency_summary"
             android:defaultValue="false" />
 
-        <CheckBoxPreference
+        <SwitchPreferenceCompat
             android:key="devicecontrols"
             android:icon="@drawable/ic_lp_home_controls"
             android:title="@string/power_menu_devicecontrols_title"
+            android:summary="@string/power_menu_devicecontrols_summary"
             android:defaultValue="false"
             android:enabled="false" />
 
@@ -61,6 +72,13 @@
             android:icon="@drawable/ic_lp_reset"
             android:title="@string/power_menu_advanced_restart_title"
             android:summary="@string/power_menu_advanced_restart_summary"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="custom_lockscreen_block_power"
+            android:icon="@drawable/ic_lp_shield"
+            android:title="@string/power_menu_lockscreen_block_title"
+            android:summary="@string/power_menu_lockscreen_block_summary"
             android:defaultValue="false" />
 
     </PreferenceCategory>
