@@ -38,6 +38,7 @@ import com.android.settingslib.applications.ServiceListing;
 import com.android.settingslib.widget.LayoutPreference;
 
 import lineageos.app.LineageGlobalActions;
+import lineageos.providers.LineageSettings;
 
 import org.lineageos.internal.util.PowerMenuConstants;
 import org.lineageos.lineageparts.R;
@@ -52,8 +53,6 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
 
     private static final String KEY_PREVIEW = "power_menu_preview";
     private static final String CATEGORY_POWER_MENU_ITEMS = "power_menu_items";
-    private static final String KEY_ADVANCED_REBOOT = "advanced_reboot";
-    private static final String KEY_BLOCK_LOCKSCREEN_POWER = "custom_lockscreen_block_power";
 
     private LayoutPreference mPreviewPref;
     private PreferenceCategory mPowerMenuItemsCategory;
@@ -64,8 +63,6 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
     private SwitchPreferenceCompat mBugReportPref;
     private SwitchPreferenceCompat mEmergencyPref;
     private SwitchPreferenceCompat mDeviceControlsPref;
-    private SwitchPreferenceCompat mAdvancedRebootPref;
-    private SwitchPreferenceCompat mBlockLockscreenPref;
 
     private LineageGlobalActions mLineageGlobalActions;
 
@@ -98,15 +95,6 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
 
         mPreviewPref = findPreference(KEY_PREVIEW);
         mPowerMenuItemsCategory = findPreference(CATEGORY_POWER_MENU_ITEMS);
-        mAdvancedRebootPref = findPreference(KEY_ADVANCED_REBOOT);
-        mBlockLockscreenPref = findPreference(KEY_BLOCK_LOCKSCREEN_POWER);
-
-        if (mAdvancedRebootPref != null) {
-            mAdvancedRebootPref.setOnPreferenceChangeListener((pref, newValue) -> {
-                updatePreview(true, Boolean.TRUE.equals(newValue));
-                return true;
-            });
-        }
 
         for (String action : PowerMenuConstants.getAllActions()) {
             if (action.equals(GLOBAL_ACTION_KEY_SCREENSHOT)) {
@@ -188,12 +176,6 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
             serviceListing.reload();
         }
 
-        if (mBlockLockscreenPref != null) {
-            boolean blocked = Settings.Secure.getIntForUser(getContentResolver(),
-                    KEY_BLOCK_LOCKSCREEN_POWER, 0, UserHandle.USER_CURRENT) == 1;
-            mBlockLockscreenPref.setChecked(blocked);
-        }
-
         updatePreferences();
         updatePreview(false, isAdvancedRebootChecked());
     }
@@ -235,12 +217,6 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
             value = mDeviceControlsPref.isChecked();
             mLineageGlobalActions.updateUserConfig(value, GLOBAL_ACTION_KEY_DEVICECONTROLS);
 
-        } else if (preference == mBlockLockscreenPref) {
-            value = mBlockLockscreenPref.isChecked();
-            Settings.Secure.putIntForUser(getContentResolver(),
-                    KEY_BLOCK_LOCKSCREEN_POWER, value ? 1 : 0, UserHandle.USER_CURRENT);
-            return true;
-
         } else {
             return super.onPreferenceTreeClick(preference);
         }
@@ -278,7 +254,8 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
     }
 
     private boolean isAdvancedRebootChecked() {
-        return mAdvancedRebootPref != null && mAdvancedRebootPref.isChecked();
+        return LineageSettings.Secure.getIntForUser(getContentResolver(),
+                LineageSettings.Secure.ADVANCED_REBOOT, 0, UserHandle.USER_CURRENT) == 1;
     }
 
     private void updatePreview(boolean animate, boolean advancedReboot) {

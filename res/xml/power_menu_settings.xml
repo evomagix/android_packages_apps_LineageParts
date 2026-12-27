@@ -63,24 +63,4 @@
 
     </PreferenceCategory>
 
-    <PreferenceCategory
-            android:key="advanced"
-            android:title="@string/advanced">
-
-        <lineageos.preference.LineageSecureSettingSwitchPreference
-            android:key="advanced_reboot"
-            android:icon="@drawable/ic_lp_reset"
-            android:title="@string/power_menu_advanced_restart_title"
-            android:summary="@string/power_menu_advanced_restart_summary"
-            android:defaultValue="false" />
-
-        <SwitchPreferenceCompat
-            android:key="custom_lockscreen_block_power"
-            android:icon="@drawable/ic_lp_shield"
-            android:title="@string/power_menu_lockscreen_block_title"
-            android:summary="@string/power_menu_lockscreen_block_summary"
-            android:defaultValue="false" />
-
-    </PreferenceCategory>
-
 </PreferenceScreen>
