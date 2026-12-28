@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 GDmio (BlueOS)
+     SPDX-License-Identifier: Apache-2.0
+     Based on BlueOS by m89wppy: https://github.com/m89wppy/BlueOS
+-->
+<resources>
+    <string name="blueos_charging_stopped_sound_title">Cargador desconectado</string>
+    <string name="blueos_battery_full_sound_title">Batería llena (100%)</string>
+    <string name="blueos_low_battery_sound_title">Batería baja</string>
+</resources>

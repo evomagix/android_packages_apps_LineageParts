@@ -42,6 +42,23 @@
             android:persistent="false"
             lineage:requiresConfig="@*lineageos.platform:bool/config_deviceSupportsWirelessCharging" />
 
+        <Preference
+            android:key="blueos_charging_stopped_sound"
+            android:title="@string/blueos_charging_stopped_sound_title"
+            android:dependency="charging_sounds_enabled"
+            android:persistent="false" />
+
+        <Preference
+            android:key="blueos_battery_full_sound"
+            android:title="@string/blueos_battery_full_sound_title"
+            android:dependency="charging_sounds_enabled"
+            android:persistent="false" />
+
+        <Preference
+            android:key="blueos_low_battery_sound"
+            android:title="@string/blueos_low_battery_sound_title"
+            android:persistent="false" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>

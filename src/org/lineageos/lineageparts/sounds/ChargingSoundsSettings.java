@@ -38,7 +38,6 @@ public class ChargingSoundsSettings
     private static final String TAG = "ChargingSoundsSettings";
 
     private static final String KEY_CHARGING_VIBRATION_ENABLED = "charging_vibration_enabled";
-    private static final String KEY_WIRED_CHARGING_SOUNDS = "charging_sounds";
     private static final String KEY_WIRELESS_CHARGING_SOUNDS = "wireless_charging_sounds";
 
     // Used for power notification uri string if set to silent
@@ -48,23 +47,44 @@ public class ChargingSoundsSettings
             "/product/media/audio/ui/ChargingStarted.ogg";
     private static final String DEFAULT_WIRELESS_CHARGING_SOUND =
             "/product/media/audio/ui/WirelessChargingStarted.ogg";
+    private static final String DEFAULT_LOW_BATTERY_SOUND =
+            "/product/media/audio/ui/LowBattery.ogg";
 
-    // Request code for charging notification ringtone picker
-    private static final int REQUEST_CODE_WIRED_CHARGING_SOUND = 1;
-    private static final int REQUEST_CODE_WIRELESS_CHARGING_SOUND = 2;
+    private static final class Sound {
+        final String key;
+        final String setting;
+        final String defaultFile;
+        final int titleRes;
+        Preference preference;
+        Uri defaultUri;
 
-    private Preference mWiredChargingSounds;
-    private Preference mWirelessChargingSounds;
+        Sound(String key, String setting, String defaultFile, int titleRes) {
+            this.key = key;
+            this.setting = setting;
+            this.defaultFile = defaultFile;
+            this.titleRes = titleRes;
+        }
+    }
 
-    private Uri mDefaultWiredChargingSoundUri;
-    private Uri mDefaultWirelessChargingSoundUri;
+    private final Sound[] mSounds = {
+            new Sound("charging_sounds", Settings.Global.CHARGING_STARTED_SOUND,
+                    DEFAULT_WIRED_CHARGING_SOUND, R.string.wired_charging_sounds_title),
+            new Sound(KEY_WIRELESS_CHARGING_SOUNDS, Settings.Global.WIRELESS_CHARGING_STARTED_SOUND,
+                    DEFAULT_WIRELESS_CHARGING_SOUND, R.string.wireless_charging_sounds_title),
+            new Sound("blueos_charging_stopped_sound", "blueos_charging_stopped_sound",
+                    null, R.string.blueos_charging_stopped_sound_title),
+            new Sound("blueos_battery_full_sound", "blueos_battery_full_sound",
+                    null, R.string.blueos_battery_full_sound_title),
+            new Sound("blueos_low_battery_sound", Settings.Global.LOW_BATTERY_SOUND,
+                    DEFAULT_LOW_BATTERY_SOUND, R.string.blueos_low_battery_sound_title),
+    };
 
-    private int mRequestCode;
+    private Sound mPicking;
 
     private final ActivityResultLauncher<Intent> mActivityResultLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
                     result -> {
-                        if (result.getResultCode() != Activity.RESULT_OK) {
+                        if (result.getResultCode() != Activity.RESULT_OK || mPicking == null) {
                             return;
                         }
                         Intent data = result.getData();
@@ -75,28 +95,26 @@ public class ChargingSoundsSettings
                                 Uri.class);
 
                         if (uri == null) {
-                            updateChargingSounds(RINGTONE_SILENT_URI_STRING,
-                                    mRequestCode == REQUEST_CODE_WIRELESS_CHARGING_SOUND);
+                            updateSound(mPicking, RINGTONE_SILENT_URI_STRING);
                             return;
                         }
 
                         String mimeType = requireContext().getContentResolver().getType(uri);
                         if (mimeType == null) {
-                            Log.e(TAG, "call to updateChargingSounds for URI:" + uri
+                            Log.e(TAG, "call to updateSound for URI:" + uri
                                     + " ignored: failure to find mimeType "
                                     + "(no access from this context?)");
                             return;
                         }
 
                         if (!isSupportedMimeType(mimeType)) {
-                            Log.e(TAG, "call to updateChargingSounds for URI:" + uri
+                            Log.e(TAG, "call to updateSound for URI:" + uri
                                     + " ignored: associated mimeType:" + mimeType
                                     + " is not an audio type");
                             return;
                         }
 
-                        updateChargingSounds(uri.toString(),
-                                mRequestCode == REQUEST_CODE_WIRELESS_CHARGING_SOUND);
+                        updateSound(mPicking, uri.toString());
             });
 
     private boolean isSupportedMimeType(String mimeType) {
@@ -114,28 +132,21 @@ public class ChargingSoundsSettings
             removePreference(KEY_CHARGING_VIBRATION_ENABLED);
         }
 
-        mWiredChargingSounds = findPreference(KEY_WIRED_CHARGING_SOUNDS);
-        mWirelessChargingSounds = findPreference(KEY_WIRELESS_CHARGING_SOUNDS);
+        for (Sound sound : mSounds) {
+            sound.preference = findPreference(sound.key);
+        }
     }
 
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        final String currentWiredChargingSound = Settings.Global.getString(getContentResolver(),
-                Settings.Global.CHARGING_STARTED_SOUND);
-        final String currentWirelessChargingSound = Settings.Global.getString(getContentResolver(),
-                Settings.Global.WIRELESS_CHARGING_STARTED_SOUND);
-
-        // Convert default sound file path to a media uri so that we can
-        // set a proper default for the ringtone picker.
-        mDefaultWiredChargingSoundUri = audioFileToUri(requireContext(),
-                DEFAULT_WIRED_CHARGING_SOUND);
-        mDefaultWirelessChargingSoundUri = audioFileToUri(requireContext(),
-                DEFAULT_WIRELESS_CHARGING_SOUND);
-
-        updateChargingSounds(currentWiredChargingSound, false /* wireless */);
-        updateChargingSounds(currentWirelessChargingSound, true /* wireless */);
+        for (Sound sound : mSounds) {
+            if (sound.preference == null) continue;
+            sound.defaultUri = sound.defaultFile != null
+                    ? audioFileToUri(requireContext(), sound.defaultFile) : null;
+            updateSound(sound, Settings.Global.getString(getContentResolver(), sound.setting));
+        }
     }
 
     private Uri audioFileToUri(@NonNull Context context, String audioFile) {
@@ -157,18 +168,16 @@ public class ChargingSoundsSettings
                 Integer.toString(id));
     }
 
-    private void updateChargingSounds(String toneUriString, boolean wireless) {
+    private void updateSound(Sound sound, String toneUriString) {
         final String toneTitle;
 
-        if (wireless) {
-            if ((toneUriString == null || toneUriString.equals(DEFAULT_WIRELESS_CHARGING_SOUND))
-                    && mDefaultWirelessChargingSoundUri != null) {
-                toneUriString = mDefaultWirelessChargingSoundUri.toString();
-            }
-        } else {
-            if ((toneUriString == null || toneUriString.equals(DEFAULT_WIRED_CHARGING_SOUND))
-                    && mDefaultWiredChargingSoundUri != null) {
-                toneUriString = mDefaultWiredChargingSoundUri.toString();
+        if ((toneUriString == null || toneUriString.equals(sound.defaultFile))
+                && sound.defaultUri != null) {
+            toneUriString = sound.defaultUri.toString();
+        } else if (toneUriString != null && toneUriString.startsWith("/")) {
+            final Uri fileUri = audioFileToUri(requireContext(), toneUriString);
+            if (fileUri != null) {
+                toneUriString = fileUri.toString();
             }
         }
 
@@ -178,63 +187,42 @@ public class ChargingSoundsSettings
             if (ringtone != null) {
                 toneTitle = ringtone.getTitle(getActivity());
             } else {
-                // Unlikely to ever happen, but is possible if the ringtone
-                // previously chosen is removed during an upgrade
                 toneTitle = "";
                 toneUriString = Settings.System.DEFAULT_NOTIFICATION_URI.toString();
             }
         } else {
-            // Silent
             toneTitle = getString(R.string.charging_sounds_ringtone_silent);
             toneUriString = RINGTONE_SILENT_URI_STRING;
         }
 
-        if (wireless) {
-            mWirelessChargingSounds.setSummary(toneTitle);
-            Settings.Global.putString(getContentResolver(),
-                    Settings.Global.WIRELESS_CHARGING_STARTED_SOUND, toneUriString);
-        } else {
-            mWiredChargingSounds.setSummary(toneTitle);
-            Settings.Global.putString(getContentResolver(),
-                    Settings.Global.CHARGING_STARTED_SOUND, toneUriString);
-        }
+        sound.preference.setSummary(toneTitle);
+        Settings.Global.putString(getContentResolver(), sound.setting, toneUriString);
     }
 
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
-        if (preference == mWiredChargingSounds) {
-            launchNotificationSoundPicker(REQUEST_CODE_WIRED_CHARGING_SOUND,
-                    Settings.Global.getString(getContentResolver(),
-                            Settings.Global.CHARGING_STARTED_SOUND));
-        } else if (preference == mWirelessChargingSounds) {
-            launchNotificationSoundPicker(REQUEST_CODE_WIRELESS_CHARGING_SOUND,
-                    Settings.Global.getString(getContentResolver(),
-                            Settings.Global.WIRELESS_CHARGING_STARTED_SOUND));
+        for (Sound sound : mSounds) {
+            if (preference == sound.preference) {
+                launchNotificationSoundPicker(sound,
+                        Settings.Global.getString(getContentResolver(), sound.setting));
+                break;
+            }
         }
         return super.onPreferenceTreeClick(preference);
     }
 
-    private void launchNotificationSoundPicker(int requestCode, String toneUriString) {
+    private void launchNotificationSoundPicker(Sound sound, String toneUriString) {
         final Intent intent = new Intent(RingtoneManager.ACTION_RINGTONE_PICKER);
 
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE,
                 RingtoneManager.TYPE_NOTIFICATION);
-        if (requestCode == REQUEST_CODE_WIRED_CHARGING_SOUND) {
-            intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE,
-                    getString(R.string.wired_charging_sounds_title));
-            intent.putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI,
-                    mDefaultWiredChargingSoundUri);
-        } else if (requestCode == REQUEST_CODE_WIRELESS_CHARGING_SOUND) {
-            intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE,
-                    getString(R.string.wireless_charging_sounds_title));
-            intent.putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI,
-                    mDefaultWirelessChargingSoundUri);
-        }
+        intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, getString(sound.titleRes));
+        intent.putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, sound.defaultUri);
         if (toneUriString != null && !toneUriString.equals(RINGTONE_SILENT_URI_STRING)) {
             Uri uri = Uri.parse(toneUriString);
             intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, uri);
         }
-        mRequestCode = requestCode;
+        mPicking = sound;
         mActivityResultLauncher.launch(intent);
     }
 
